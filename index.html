@@ -1,0 +1,57 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+
+export default function AIPagina() {
+  const [prompt, setPrompt] = useState("");
+  const [resultImage, setResultImage] = useState(null);
+
+  const generateImage = async () => {
+    // Aquí iría la llamada a la API de generación de imágenes
+    // Ejemplo: const img = await generateImageAPI(prompt);
+    // setResultImage(img);
+  };
+
+  const modifyImage = async () => {
+    // Llamada a la API para modificar imágenes
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white p-6 flex flex-col items-center gap-6">
+      <h1 className="text-4xl font-bold">IA Visual Studio</h1>
+      <p className="text-gray-300 max-w-xl text-center">
+        Genera imágenes mediante texto, modifica fotos y anima elementos en una interfaz moderna y oscura.
+      </p>
+
+      <div className="w-full max-w-xl bg-neutral-900 p-6 rounded-2xl shadow-xl flex flex-col gap-4">
+        <textarea
+          className="w-full p-3 rounded-xl bg-neutral-800 text-white focus:outline-none"
+          rows={4}
+          placeholder="Describe la imagen que quieres generar..."
+          value={prompt}
+          onChange={(e) => setPrompt(e.target.value)}
+        />
+        <Button onClick={generateImage} className="w-full">Generar Imagen</Button>
+        <Button onClick={modifyImage} variant="secondary" className="w-full">Modificar Imagen</Button>
+      </div>
+
+      {resultImage && (
+        <motion.img
+          src={resultImage}
+          alt="Resultado"
+          className="w-96 rounded-2xl shadow-lg"
+          animate={{ scale: [1, 1.02, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        />
+      )}
+
+      <motion.div
+        className="w-full max-w-3xl h-64 bg-neutral-800 rounded-2xl mt-10"
+        animate={{ y: [0, -6, 0] }}
+        transition={{ duration: 3, repeat: Infinity }}
+      >
+        {/* Contenedor animado para futuro contenido */}
+      </motion.div>
+    </div>
+  );
+}
